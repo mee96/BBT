@@ -10,3 +10,8 @@ secrets/
 # Credencials de Firebase Admin (service account) — mai al repo
 *serviceAccount*.json
 firebase-adminsdk-*.json
+
+# Local catalog snapshots, raw exports and temporary siblings
+/database/archive/
+/data/v1/raw/
+/data/v1/.raw-*/
