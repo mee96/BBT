@@ -1,37 +1,37 @@
 # BBT Public API v1
 
-Contrato del catálogo público de Bubble Tea. Borrador para revisión de la [issue #7](https://github.com/mee96/BBT/issues/7).
+The public Bubble Tea catalog contract is approved and part of API v1. See [issue #7](https://github.com/mee96/BBT/issues/7).
 
-## Convenciones
+## Conventions
 
-- Todas las rutas usan `GET` bajo `/v1`. El acceso es público y de solo lectura.
-- Las respuestas usan `application/json` y UTF-8. Las claves están en inglés y en `camelCase`. Los nombres y las descripciones conservan el idioma del catálogo.
-- Una respuesta correcta devuelve HTTP `200` y directamente un objeto o un array de objetos. Cada elemento de una lista tiene la misma forma que el recurso individual. Una lista sin resultados devuelve `[]`.
-- Todos los campos documentados son obligatorios, incluso cuando admiten `null`. Solo `description`, `imageUrl` y `nameZh` admiten `null`. Los arrays nunca contienen elementos nulos.
-- Los identificadores son enteros positivos, únicos dentro de cada recurso. Se conservan los ID originales aunque haya huecos. No se renumeran ni se reutilizan para otros elementos.
+- All endpoints use `GET` under `/v1`. Access is public and read-only.
+- Responses use `application/json` and UTF-8. Keys are in English and follow `camelCase`. Names and descriptions retain their original catalog language.
+- Successful requests return HTTP `200` with an object or an array of objects directly in the response body. Each list item has the same structure as the individual resource. A list with no results returns `[]`.
+- All documented fields are required, even when they allow `null`. Only `description`, `imageUrl`, and `nameZh` allow `null`. Arrays never contain null elements.
+- IDs are positive integers, unique within each resource type. Original IDs are preserved even when there are gaps. They are never renumbered or reused for other items.
 
-## Rutas
+## Endpoints
 
-| Ruta | Respuesta correcta |
+| Endpoint | Successful response |
 |---|---|
-| `GET /v1/bubble-teas` | Array de bebidas publicadas que cumplen los filtros. |
-| `GET /v1/bubble-teas/{id}` | Una bebida publicada. |
-| `GET /v1/bubble-teas/random` | Una bebida elegida al azar entre las publicadas. |
-| `GET /v1/categories` | Array de categorías. |
-| `GET /v1/categories/{id}` | Una categoría. |
-| `GET /v1/toppings` | Array de toppings. |
-| `GET /v1/toppings/{id}` | Un topping. |
-| `GET /v1/allergens` | Array de alérgenos, incluidos los que no tienen bebidas asociadas. |
-| `GET /v1/sizes` | Array de tamaños. |
-| `GET /v1/milks` | Array de tipos de leche. |
+| `GET /v1/bubble-teas` | Array of published drinks matching the filters. |
+| `GET /v1/bubble-teas/{id}` | A published drink. |
+| `GET /v1/bubble-teas/random` | A drink selected at random from all published drinks. |
+| `GET /v1/categories` | Array of categories. |
+| `GET /v1/categories/{id}` | A category. |
+| `GET /v1/toppings` | Array of toppings. |
+| `GET /v1/toppings/{id}` | A topping. |
+| `GET /v1/allergens` | Array of allergens, including those with no associated drinks. |
+| `GET /v1/sizes` | Array of sizes. |
+| `GET /v1/milks` | Array of milk types. |
 
-Las listas de recursos se ordenan por `id` ascendente. En cada bebida, `prices` se ordena por `sizeId` ascendente y los identificadores de `allergenIds` se presentan en orden ascendente. La selección de la bebida en `GET /v1/bubble-teas/random` sigue siendo aleatoria.
+Resource lists are sorted by `id` in ascending order. Within each drink, `prices` is sorted by `sizeId` in ascending order, and the IDs in `allergenIds` are sorted in ascending order. The selection for `GET /v1/bubble-teas/random` remains random.
 
-El segmento literal `random` tiene prioridad sobre `{id}`. Si no hay bebidas publicadas, la ruta aleatoria devuelve `404`. Una bebida ausente del catálogo público tampoco se puede recuperar por ID.
+The literal path segment `random` takes precedence over `{id}`. If there are no published drinks, the random endpoint returns `404`. A drink outside the public catalog cannot be retrieved by ID either.
 
-## Bebidas
+## Drinks
 
-### Ejemplo de respuesta de `GET /v1/bubble-teas/1`
+### Example response for `GET /v1/bubble-teas/1`
 
 ```json
 {
@@ -53,71 +53,71 @@ El segmento literal `random` tiene prioridad sobre `{id}`. Si no hay bebidas pub
 }
 ```
 
-| Campo | Tipo JSON | Significado |
+| Field | JSON type | Meaning |
 |---|---|---|
-| `id` | integer | Identificador estable de la bebida. |
-| `name` | string | Nombre de la bebida. |
-| `description` | string o null | Descripción original o `null` si falta. |
-| `categoryId` | integer | ID de una categoría publicada. Cada bebida pertenece a una sola categoría. |
-| `isHotAvailable` | boolean | Indica si se puede servir caliente. |
-| `isVegan` | boolean | Indica si la bebida es vegana. Una bebida con Lácteo tiene valor `false`. |
-| `hasCaffeine` | boolean | Única referencia a la presencia de cafeína. |
-| `imageUrl` | string o null | URL de la imagen. Vale `null` en el catálogo inicial. |
-| `allergenIds` | array de integer | ID de alérgenos existentes, sin duplicados. `[]` indica que no hay asociaciones registradas. No garantiza la ausencia de alérgenos. |
-| `prices` | array de objetos | Un elemento por tamaño disponible, con al menos un elemento y sin repetir `sizeId`. |
+| `id` | integer | Stable drink ID. |
+| `name` | string | Drink name. |
+| `description` | string or null | Original description or `null` if missing. |
+| `categoryId` | integer | ID of a published category. Each drink belongs to exactly one category. |
+| `isHotAvailable` | boolean | Whether the drink can be served hot. |
+| `isVegan` | boolean | Whether the drink is vegan. Drinks associated with the Lácteo allergen have a value of `false`. |
+| `hasCaffeine` | boolean | The sole indicator of whether the drink contains caffeine. |
+| `imageUrl` | string or null | Image URL. The initial catalog uses `null`. |
+| `allergenIds` | array of integers | IDs of existing allergens, without duplicates. `[]` means no associations are recorded. It does not guarantee that the drink is free of allergens. |
+| `prices` | array of objects | One entry per available size, with at least one entry and no duplicate `sizeId` values. |
 
-Los indicadores se serializan como booleanos JSON `true` y `false`. Las asociaciones de alérgenos no se usan para deducir `hasCaffeine`.
+Flags are serialized as JSON booleans `true` and `false`. Allergen associations are never used to infer `hasCaffeine`.
 
-### Precios por tamaño
+### Prices by size
 
-| Campo de cada elemento de `prices` | Tipo JSON | Significado |
+| Field in each `prices` entry | JSON type | Meaning |
 |---|---|---|
-| `sizeId` | integer | ID de un tamaño existente en `/v1/sizes`. |
-| `price` | string | Precio exacto de la bebida en ese tamaño. |
+| `sizeId` | integer | ID of an existing size in `/v1/sizes`. |
+| `price` | string | Exact price of the drink in that size. |
 
-Todos los importes, incluidos los suplementos `extraPrice`, se expresan como cadenas decimales con punto y exactamente dos cifras decimales. El patrón es `^[0-9]+[.][0-9]{2}$`. Se conservan los ceros finales. Un suplemento gratuito se representa con `"0.00"`.
+All amounts, including `extraPrice` surcharges, are decimal strings with a decimal point and exactly two decimal places. The pattern is `^[0-9]+[.][0-9]{2}$`. Trailing zeros are preserved. A zero surcharge is represented as `"0.00"`.
 
-Para obtener el código del tamaño, el cliente relaciona `prices[].sizeId` con `sizes[].id`. Si falta un tamaño en `prices`, la bebida no se ofrece en ese tamaño. No se añade un precio estimado, cero ni `null`.
+To look up a size code, the client matches `prices[].sizeId` to `sizes[].id`. If a size is missing from `prices`, the drink is unavailable in that size. No estimated price, zero, or `null` is supplied for it.
 
-## Recursos relacionados
+## Related resources
 
-Cada fila describe los campos obligatorios de un objeto. En todos los recursos, `id` identifica el elemento y `name` contiene su nombre.
+Each row lists the required fields of an object. For every resource, `id` identifies the item and `name` contains its name.
 
-| Recurso | Campos y tipos JSON | Reglas |
+| Resource | Fields and JSON types | Rules |
 |---|---|---|
-| `categories` | `id` integer, `name` string, `nameZh` string o null | `nameZh` conserva el nombre en chino cuando existe. |
-| `allergens` | `id` integer, `name` string | Se incluyen Lácteo, Gluten, Soja y Frutos secos. Cafeína queda fuera de este recurso. |
-| `sizes` | `id` integer, `code` string, `name` string | Los códigos iniciales son `M` (ID 1) y `L` (ID 2). |
-| `milks` | `id` integer, `name` string, `extraPrice` string | Suplemento exacto por tipo de leche. |
-| `toppings` | `id` integer, `name` string, `extraPrice` string | Suplemento exacto por topping. |
+| `categories` | `id` integer, `name` string, `nameZh` string or null | `nameZh` preserves the Chinese name when available. |
+| `allergens` | `id` integer, `name` string | Includes Lácteo, Gluten, Soja, and Frutos secos. Cafeína is excluded from this resource. |
+| `sizes` | `id` integer, `code` string, `name` string | The initial codes are `M` (ID 1) and `L` (ID 2). |
+| `milks` | `id` integer, `name` string, `extraPrice` string | Exact surcharge for the milk type. |
+| `toppings` | `id` integer, `name` string, `extraPrice` string | Exact surcharge for the topping. |
 
-## Filtros de bebidas
+## Drink filters
 
-Solo `GET /v1/bubble-teas` admite los siguientes parámetros de consulta opcionales. Se aplican conjuntamente. Omitir un filtro deja esa propiedad sin restringir.
+Only `GET /v1/bubble-teas` accepts the following optional query parameters. Drinks must match all supplied filters. Omitting a filter leaves that property unrestricted.
 
-| Parámetro | Valores admitidos | Condición |
+| Parameter | Accepted values | Condition |
 |---|---|---|
-| `category` | Entero positivo | `categoryId` coincide con el ID indicado. |
-| `vegan` | `true` o `false` | Coincide con `isVegan`. |
-| `hot` | `true` o `false` | Coincide con `isHotAvailable`. |
-| `caffeine` | `true` o `false` | Coincide con `hasCaffeine`. |
+| `category` | Positive integer | `categoryId` matches the specified ID. |
+| `vegan` | `true` or `false` | Matches `isVegan`. |
+| `hot` | `true` or `false` | Matches `isHotAvailable`. |
+| `caffeine` | `true` or `false` | Matches `hasCaffeine`. |
 
-Si `category` es un entero positivo que no corresponde a ninguna categoría existente, la lista devuelve HTTP `200` con `[]`. Consultar directamente una categoría inexistente por ID devuelve `404`. Un valor de filtro vacío o mal formado devuelve `422`.
+If `category` is a positive integer that does not match an existing category, the list endpoint returns HTTP `200` with `[]`. Requesting a nonexistent category directly by ID returns `404`. An empty or malformed filter value returns `422`.
 
-## Errores
+## Errors
 
-El cuerpo de error es un objeto JSON directo con dos campos obligatorios de tipo string. `code` es un identificador estable para el cliente y `message` es una explicación legible. Ninguno admite `null`. El cliente debe usar el estado HTTP y `code` para decidir cómo actuar.
+The error response body is a JSON object with two required string fields. The `code` field is a stable identifier for clients, and `message` provides a human-readable explanation. Neither field allows `null`. Clients must use the HTTP status and `code` to decide how to handle the error.
 
-| HTTP | `code` | Cuándo se devuelve |
+| HTTP | `code` | When returned |
 |---|---|---|
-| `404` | `notFound` | ID válido sin recurso público o catálogo vacío al solicitar una bebida aleatoria. |
-| `422` | `invalidParameter` | ID de ruta que no es un entero positivo o valor de filtro inválido. El mensaje identifica el parámetro. |
-| `500` | `internalError` | Error inesperado. El mensaje es genérico y omite trazas, consultas y datos de conexión. |
+| `404` | `notFound` | A valid ID has no matching public resource, or the catalog is empty when a random drink is requested. |
+| `422` | `invalidParameter` | A path ID is not a positive integer, or a filter value is invalid. The message identifies the parameter. |
+| `500` | `internalError` | An unexpected error occurred. The generic message omits stack traces, queries, and connection details. |
 
-## Compatibilidad, paginación y retirada
+## Compatibility, pagination, and deprecation
 
-Las listas devuelven todos los elementos coincidentes. Cuando se incorpore la [paginación de la issue #14](https://github.com/mee96/BBT/issues/14), se activará mediante parámetros opcionales y los metadatos de paginación irán en cabeceras HTTP. El cuerpo seguirá siendo un array. Las peticiones sin paginación conservarán el comportamiento actual.
+Lists return all matching items. When [pagination from issue #14](https://github.com/mee96/BBT/issues/14) is introduced, optional parameters will enable it and HTTP headers will carry pagination metadata. The response body will remain an array. Requests without pagination will retain their current behavior.
 
-Dentro de `/v1` se permiten ampliaciones compatibles, como campos adicionales o parámetros opcionales. Los clientes deben tolerar campos desconocidos. Se mantienen los nombres, tipos, nulabilidad, significado de los campos y formatos de respuesta existentes.
+Compatible additions to `/v1` may include new fields or optional parameters. Clients must tolerate unknown fields. Existing field names, types, nullability, meanings, and response formats remain unchanged.
 
-Los cambios incompatibles requieren `/v2`. Antes de retirar una ruta o un campo, la documentación indicará qué queda obsoleto, la alternativa y el calendario de migración. El elemento seguirá disponible mientras se mantenga `/v1`.
+Breaking changes require `/v2`. Before an endpoint or field is retired, the documentation will identify the deprecated item, its replacement, and the migration timeline. The item will remain available for as long as `/v1` is supported.
