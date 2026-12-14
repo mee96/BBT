@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BBT v1 bubble-teas",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "name", "description", "categoryId", "isHotAvailable", "isVegan", "hasCaffeine", "imageUrl", "allergenIds", "prices"],
+    "properties": {
+      "id": { "type": "integer", "minimum": 1 },
+      "name": { "type": "string" },
+      "description": { "type": ["string", "null"] },
+      "categoryId": { "type": "integer", "minimum": 1 },
+      "isHotAvailable": { "type": "boolean" },
+      "isVegan": { "type": "boolean" },
+      "hasCaffeine": { "type": "boolean" },
+      "imageUrl": { "type": ["string", "null"] },
+      "allergenIds": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": { "type": "integer", "minimum": 1 }
+      },
+      "prices": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sizeId", "price"],
+          "properties": {
+            "sizeId": { "type": "integer", "minimum": 1 },
+            "price": { "type": "string", "pattern": "^[0-9]+[.][0-9]{2}$" }
+          }
+        }
+      }
+    }
+  }
+}

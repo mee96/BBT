@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "name": "Perlas de Tapioca",
+    "extraPrice": "0.50"
+  },
+  {
+    "id": 2,
+    "name": "Gelatina de Hierba Aromática",
+    "extraPrice": "0.50"
+  },
+  {
+    "id": 3,
+    "name": "Pudding",
+    "extraPrice": "0.50"
+  },
+  {
+    "id": 4,
+    "name": "Gelatina de Coco",
+    "extraPrice": "0.80"
+  },
+  {
+    "id": 5,
+    "name": "Perlas de Tapioca con Azúcar Moreno",
+    "extraPrice": "0.80"
+  },
+  {
+    "id": 6,
+    "name": "Perlas Popping - Fresa",
+    "extraPrice": "0.80"
+  },
+  {
+    "id": 7,
+    "name": "Perlas Popping - Lichi",
+    "extraPrice": "0.80"
+  },
+  {
+    "id": 8,
+    "name": "Nube Crema de Leche",
+    "extraPrice": "1.00"
+  }
+]

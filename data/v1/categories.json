@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "name": "Té con Leche",
+    "nameZh": "奶茶"
+  },
+  {
+    "id": 2,
+    "name": "Leche Fresca",
+    "nameZh": "鲜奶"
+  },
+  {
+    "id": 3,
+    "name": "Frutal",
+    "nameZh": "果茶"
+  },
+  {
+    "id": 4,
+    "name": "Probiótico",
+    "nameZh": "养乐多"
+  },
+  {
+    "id": 5,
+    "name": "Frappé",
+    "nameZh": "冰沙"
+  },
+  {
+    "id": 6,
+    "name": "Especiales",
+    "nameZh": "特调"
+  },
+  {
+    "id": 7,
+    "name": "Té",
+    "nameZh": "茶"
+  },
+  {
+    "id": 9,
+    "name": "Brown Sugar",
+    "nameZh": "鹿丸系列"
+  },
+  {
+    "id": 10,
+    "name": "Fruit Tea",
+    "nameZh": "清爽鲜果茶"
+  },
+  {
+    "id": 11,
+    "name": "Mousse Tea",
+    "nameZh": "奶盖鲜茶"
+  }
+]

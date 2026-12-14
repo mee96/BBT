@@ -1,0 +1,1056 @@
+[
+  {
+    "id": 1,
+    "name": "Té con Leche Clásico",
+    "description": "Clásico té negro con leche.",
+    "categoryId": 1,
+    "isHotAvailable": true,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "4.50"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Té con Leche y Jazmín",
+    "description": "Té de jazmín con leche",
+    "categoryId": 1,
+    "isHotAvailable": true,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "4.50"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "3 Hermanos con Leche Fresca",
+    "description": "Tapioca, Pudding y Gelatina de Hierba con leche fresca",
+    "categoryId": 2,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": false,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "6.00"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Té Verde con Sabor a Mango",
+    "description": "Té verde con sirope de mango",
+    "categoryId": 3,
+    "isHotAvailable": false,
+    "isVegan": true,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.00"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Té Negro con Sabor a Maracuyá",
+    "description": "Té negro con maracuyá",
+    "categoryId": 3,
+    "isHotAvailable": false,
+    "isVegan": true,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.00"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Té Verde con Zumo de Limón Natural",
+    "description": "Té verde con zumo de limón exprimido",
+    "categoryId": 3,
+    "isHotAvailable": false,
+    "isVegan": true,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.00"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Té Negro con Zumo de Limón Natural",
+    "description": "Té negro con zumo de limón exprimido",
+    "categoryId": 3,
+    "isHotAvailable": false,
+    "isVegan": true,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.00"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Rey del Limón",
+    "description": "Té verde con un limón entero",
+    "categoryId": 3,
+    "isHotAvailable": false,
+    "isVegan": true,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.90"
+      },
+      {
+        "sizeId": 2,
+        "price": "5.90"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Té Verde con Yakult",
+    "description": "Té verde con Yakult",
+    "categoryId": 4,
+    "isHotAvailable": false,
+    "isVegan": true,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.90"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Mango Yakult",
+    "description": "Mango con Yakult",
+    "categoryId": 4,
+    "isHotAvailable": false,
+    "isVegan": true,
+    "hasCaffeine": false,
+    "imageUrl": null,
+    "allergenIds": [],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.90"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Zumo de Limón Natural con Yakult",
+    "description": "Limón natural con Yakult",
+    "categoryId": 4,
+    "isHotAvailable": false,
+    "isVegan": true,
+    "hasCaffeine": false,
+    "imageUrl": null,
+    "allergenIds": [],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.90"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Frappé de Taro",
+    "description": "Frappé de taro",
+    "categoryId": 5,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": false,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.50"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Frappé de Mango y Maracuyá",
+    "description": "Frappé de mango con maracuyá",
+    "categoryId": 5,
+    "isHotAvailable": false,
+    "isVegan": true,
+    "hasCaffeine": false,
+    "imageUrl": null,
+    "allergenIds": [],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.50"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Popping Marte",
+    "description": "Té verde de mango con perlas popping de fresa",
+    "categoryId": 6,
+    "isHotAvailable": false,
+    "isVegan": true,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.50"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Piruleta de Fresa",
+    "description": "Té verde con leche y perlas popping de fresa",
+    "categoryId": 6,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "6.00"
+      },
+      {
+        "sizeId": 2,
+        "price": "6.00"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Té Negro",
+    "description": "Té negro solo",
+    "categoryId": 7,
+    "isHotAvailable": true,
+    "isVegan": true,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "3.90"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Té Verde",
+    "description": "Té verde solo",
+    "categoryId": 7,
+    "isHotAvailable": true,
+    "isVegan": true,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "3.90"
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Nostalgia",
+    "description": "Té rojo con leche, nata y nueces pecanas",
+    "categoryId": 6,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.50"
+      },
+      {
+        "sizeId": 2,
+        "price": "5.50"
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Memorias",
+    "description": "Té de osmanthus con leche",
+    "categoryId": 6,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.50"
+      },
+      {
+        "sizeId": 2,
+        "price": "5.50"
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Charme",
+    "description": "Té olong de melocotón con leche",
+    "categoryId": 6,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.90"
+      },
+      {
+        "sizeId": 2,
+        "price": "5.90"
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Amanecer",
+    "description": "Té de jazmín con leche",
+    "categoryId": 6,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.50"
+      },
+      {
+        "sizeId": 2,
+        "price": "5.50"
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Fervor Rosa",
+    "description": "Té olong con leche, nata y rosa",
+    "categoryId": 6,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "7.00"
+      },
+      {
+        "sizeId": 2,
+        "price": "7.00"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Ternura Rosa",
+    "description": "Té olong con leche y rosa",
+    "categoryId": 6,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "7.00"
+      },
+      {
+        "sizeId": 2,
+        "price": "7.00"
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Champaca Matcha",
+    "description": "Té champaca con leche, gelatina de matcha y crema matcha",
+    "categoryId": 6,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "7.00"
+      },
+      {
+        "sizeId": 2,
+        "price": "7.00"
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Armonia Aguacate",
+    "description": "Té verde con aguacate, mango, pomelo y sago",
+    "categoryId": 6,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": false,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "7.00"
+      },
+      {
+        "sizeId": 2,
+        "price": "7.00"
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Pasión Fresa",
+    "description": "Té verde con leche, fresa, flan y mochi",
+    "categoryId": 6,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.00"
+      },
+      {
+        "sizeId": 2,
+        "price": "5.00"
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Deseo Mango",
+    "description": "Té verde con leche, mango, pomelo, sago y mochi",
+    "categoryId": 6,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.00"
+      },
+      {
+        "sizeId": 2,
+        "price": "5.00"
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Clásico",
+    "description": "Té rojo con leche y tapiocas",
+    "categoryId": 1,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.00"
+      },
+      {
+        "sizeId": 2,
+        "price": "5.00"
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Clásico Té Verde",
+    "description": "Té de jazmín con leche y tapiocas",
+    "categoryId": 1,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.50"
+      },
+      {
+        "sizeId": 2,
+        "price": "5.50"
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Caramel",
+    "description": "Té de Oolong con leche y tapiocas",
+    "categoryId": 1,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "6.00"
+      },
+      {
+        "sizeId": 2,
+        "price": "6.00"
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Shizuoka Matcha",
+    "description": "Matcha con leche y tapiocas",
+    "categoryId": 1,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      4
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "6.50"
+      },
+      {
+        "sizeId": 2,
+        "price": "6.50"
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Brulee Bobo",
+    "description": "Té de rojo con leche, sago y flan",
+    "categoryId": 1,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.50"
+      },
+      {
+        "sizeId": 2,
+        "price": "5.50"
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "name": "Jalea de Hierba",
+    "description": "Hierba, yego, judía roja, pasas, cacahuete y tapiocas",
+    "categoryId": 1,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.50"
+      },
+      {
+        "sizeId": 2,
+        "price": "5.50"
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "name": "Brown Sugar Milk",
+    "description": "Leche fresca y tapiocas de azúcar moreno",
+    "categoryId": 9,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": false,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.50"
+      },
+      {
+        "sizeId": 2,
+        "price": "5.50"
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Brown Sugar Matcha",
+    "description": "Matcha con leche y tapiocas de azúcar moreno",
+    "categoryId": 9,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "6.00"
+      },
+      {
+        "sizeId": 2,
+        "price": "6.00"
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Brown Sugar Cacao",
+    "description": "Cacao con leche y tapiocas de azúcar moreno",
+    "categoryId": 9,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": false,
+    "imageUrl": null,
+    "allergenIds": [],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "6.00"
+      },
+      {
+        "sizeId": 2,
+        "price": "6.00"
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "name": "Exaltación Naranjada",
+    "description": "Té verde con naranja, limón y maracuyá",
+    "categoryId": 10,
+    "isHotAvailable": false,
+    "isVegan": true,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "6.00"
+      },
+      {
+        "sizeId": 2,
+        "price": "6.00"
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Imperio Limonero",
+    "description": "Té verde con limón",
+    "categoryId": 10,
+    "isHotAvailable": false,
+    "isVegan": true,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "6.00"
+      },
+      {
+        "sizeId": 2,
+        "price": "6.00"
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "name": "Pleno Pomelo",
+    "description": "Té verde con pomelo",
+    "categoryId": 10,
+    "isHotAvailable": false,
+    "isVegan": true,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "6.00"
+      },
+      {
+        "sizeId": 2,
+        "price": "6.00"
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "name": "Fiesta Frutina",
+    "description": "Té verde con naranja, limón, fresa y pomelo",
+    "categoryId": 10,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "7.00"
+      },
+      {
+        "sizeId": 2,
+        "price": "7.00"
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Pleno Maracuyá",
+    "description": "Té verde con maracuyá",
+    "categoryId": 10,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "6.50"
+      },
+      {
+        "sizeId": 2,
+        "price": "6.50"
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Mousse Sandía",
+    "description": "Té verde con sandía y crema de queso",
+    "categoryId": 3,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "6.50"
+      },
+      {
+        "sizeId": 2,
+        "price": "6.50"
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Panna Cotta Té Rojo",
+    "description": "Té rojo con leche y queso",
+    "categoryId": 3,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "6.50"
+      },
+      {
+        "sizeId": 2,
+        "price": "6.50"
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Panna Cotta Fresa",
+    "description": "Té verde con fresa y queso",
+    "categoryId": 3,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "6.50"
+      },
+      {
+        "sizeId": 2,
+        "price": "6.50"
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Mousse Fresa",
+    "description": "Té verde con fresa y crema de queso",
+    "categoryId": 11,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.50"
+      },
+      {
+        "sizeId": 2,
+        "price": "5.50"
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "name": "Mousse Mango",
+    "description": "Té verde con mango y crema de queso",
+    "categoryId": 11,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.50"
+      },
+      {
+        "sizeId": 2,
+        "price": "5.50"
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "name": "La Primavera",
+    "description": "Té verde con crema queso",
+    "categoryId": 11,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.50"
+      },
+      {
+        "sizeId": 2,
+        "price": "5.50"
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "name": "Osmanthus Oolong",
+    "description": "Osmanthus oolong con crema queso",
+    "categoryId": 11,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.50"
+      },
+      {
+        "sizeId": 2,
+        "price": "5.50"
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "name": "Jazmin Mousse",
+    "description": "Té verde con crema queso",
+    "categoryId": 11,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.50"
+      },
+      {
+        "sizeId": 2,
+        "price": "5.50"
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "name": "Fénix Dorado",
+    "description": "Té rojo con crema queso",
+    "categoryId": 11,
+    "isHotAvailable": false,
+    "isVegan": false,
+    "hasCaffeine": true,
+    "imageUrl": null,
+    "allergenIds": [
+      1
+    ],
+    "prices": [
+      {
+        "sizeId": 1,
+        "price": "5.50"
+      },
+      {
+        "sizeId": 2,
+        "price": "5.50"
+      }
+    ]
+  }
+]
