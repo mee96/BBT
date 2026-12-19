@@ -6,15 +6,66 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from fastapi.testclient import TestClient
 
 import catalog
 from main import app
+from database.connection import get_db
+from schemas.v1 import BubbleTea
+from pydantic import ValidationError
 
 URL = "/v1/categories"
 DRINKS = "/v1/bubble-teas"
+
+
+class LoaderTests(unittest.TestCase):
+    def load_with(self, resource, rows):
+        read = catalog.read_json
+        target = catalog.DATA / f"{resource}.json"
+        with patch("catalog.read_json", side_effect=lambda p: rows if p == target else read(p)):
+            return catalog.load_catalog()
+
+    def test_duplicate_ids(self):
+        for resource in catalog.RESOURCES:
+            with self.subTest(resource=resource):
+                row = catalog.read_json(catalog.DATA / f"{resource}.json")[0]
+                duplicate = dict(row, name="Different name")
+                with self.assertRaisesRegex(RuntimeError, f"Duplicate IDs in .*{resource}"):
+                    self.load_with(resource, [row, duplicate])
+
+    def test_invalid_drink_prices(self):
+        drink = catalog.read_json(catalog.DATA / "bubble-teas.json")[0]
+        for price in (4.50, "4.5", "4.500", "-1.00", "1e2", None):
+            with self.subTest(price=price):
+                row = dict(drink, prices=[{"sizeId": 1, "price": price}])
+                with self.assertRaisesRegex(RuntimeError, r"Invalid .*bubble-teas.*prices"):
+                    self.load_with("bubble-teas", [row])
+
+    def test_missing_last_resource(self):
+        with tempfile.TemporaryDirectory() as directory:
+            data = Path(directory)
+            shutil.copytree(catalog.DATA / "schemas", data / "schemas")
+            for resource in catalog.RESOURCES:
+                if resource != "toppings":
+                    shutil.copy(catalog.DATA / f"{resource}.json", data)
+            with patch.object(catalog, "DATA", data):
+                with self.assertRaisesRegex(RuntimeError, "Cannot load .*toppings.json"):
+                    catalog.load_catalog()
+
+    def test_required_drink_fields_and_prices(self):
+        drink = catalog.read_json(catalog.DATA / "bubble-teas.json")[0]
+        for field in ("description", "imageUrl", "prices"):
+            with self.subTest(field=field):
+                row = drink.copy()
+                if field == "prices":
+                    row[field] = []
+                else:
+                    del row[field]
+                with self.assertRaises(ValidationError) as error:
+                    BubbleTea.model_validate(row)
+                self.assertEqual(error.exception.errors()[0]["loc"], (field,))
 
 
 class CatalogTests(unittest.TestCase):
@@ -100,6 +151,50 @@ class CatalogTests(unittest.TestCase):
                     response = self.client.get(DRINKS, params={key: value})
                     self.assertIn(key, self.assert_error(response, 422, "invalidParameter"))
 
+    def test_public_relationships(self):
+        ids = {
+            resource: {row["id"] for row in self.client.get(f"/v1/{resource}").json()}
+            for resource in ("categories", "allergens", "sizes")
+        }
+        for drink in self.client.get(DRINKS).json():
+            with self.subTest(drink=drink["id"]):
+                self.assertIn(drink["categoryId"], ids["categories"])
+                self.assertLessEqual(set(drink["allergenIds"]), ids["allergens"])
+                self.assertEqual(len(set(drink["allergenIds"])), len(drink["allergenIds"]))
+                sizes = [item["sizeId"] for item in drink["prices"]]
+                self.assertLessEqual(set(sizes), ids["sizes"])
+                self.assertEqual(len(sizes), len(set(sizes)))
+
+    def test_disjoint_filters_and_invalid_combination(self):
+        base = app.state.catalog["bubble-teas"][0]
+        rows = [dict(base, id=1, isVegan=True, hasCaffeine=False),
+                dict(base, id=2, isVegan=False, hasCaffeine=True)]
+        with patch.dict(app.state.catalog, {"bubble-teas": rows}):
+            response = self.client.get(DRINKS + "?vegan=true&caffeine=true")
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.json(), [])
+            response = self.client.get(DRINKS + "?category=99999&hot=")
+            self.assertIn("hot", self.assert_error(response, 422, "invalidParameter"))
+
+    def test_openapi_error_and_price_contract(self):
+        schemas = self.client.get("/openapi.json").json()["components"]["schemas"]
+        error = schemas["ErrorResponse"]
+        self.assertEqual(set(error["required"]), {"code", "message"})
+        for key in ("code", "message"):
+            self.assertEqual(error["properties"][key]["type"], "string")
+        price = schemas["SizePrice"]["properties"]["price"]
+        self.assertEqual(price["type"], "string")
+        self.assertEqual(price["pattern"], "^[0-9]+[.][0-9]{2}$")
+        self.assertEqual(schemas["BubbleTea"]["properties"]["prices"]["minItems"], 1)
+
+    def test_legacy_missing_category_preserves_envelope(self):
+        session = Mock()
+        session.query.return_value.filter.return_value.first.return_value = None
+        with patch.dict(app.dependency_overrides, {get_db: lambda: session}):
+            response = self.client.get("/categorias/99999")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {"ok": True, "result": None})
+
     def test_topping_detail(self):
         for item in app.state.catalog["toppings"]:
             response = self.client.get(f"/v1/toppings/{item['id']}")
@@ -125,6 +220,8 @@ class CatalogTests(unittest.TestCase):
         read_file = catalog.read_json
 
         def read(path):
+            if path.name == "bubble-teas.json":
+                return []
             return rows if path.name == "categories.json" else read_file(path)
 
         with patch("catalog.read_json", side_effect=read):
@@ -233,6 +330,42 @@ class CatalogTests(unittest.TestCase):
 
 
 class StartupTests(unittest.TestCase):
+    def assert_startup_rejected(self, expected, **changes):
+        read = catalog.read_json
+        path = catalog.DATA / "bubble-teas.json"
+        drink = dict(read(path)[0], id=700, **changes)
+
+        def altered(resource):
+            return [drink] if resource == path else read(resource)
+
+        with patch("catalog.read_json", side_effect=altered):
+            with self.assertRaisesRegex(RuntimeError, rf"bubble-teas\.json drink 700.*{expected}"):
+                with TestClient(app):
+                    self.fail("Invalid drink reached application startup")
+
+    def test_unknown_category(self):
+        self.assert_startup_rejected("unknown categoryId 99999", categoryId=99999)
+
+    def test_unknown_allergen(self):
+        self.assert_startup_rejected("unknown allergenId 99999", allergenIds=[1, 99999])
+
+    def test_unknown_price_size(self):
+        self.assert_startup_rejected(
+            "unknown sizeId 99999", prices=[{"sizeId": 99999, "price": "4.50"}]
+        )
+
+    def test_duplicate_allergens(self):
+        self.assert_startup_rejected("allergenIds", allergenIds=[1, 1])
+
+    def test_duplicate_price_sizes(self):
+        self.assert_startup_rejected(
+            "duplicate sizeId 1",
+            prices=[{"sizeId": 1, "price": "4.50"}, {"sizeId": 1, "price": "5.00"}],
+        )
+
+    def test_empty_prices(self):
+        self.assert_startup_rejected("prices", prices=[])
+
     def test_invalid_catalog(self):
         schemas = catalog.DATA / "schemas"
         with tempfile.TemporaryDirectory() as directory, patch.object(catalog, "DATA", Path(directory)):
@@ -248,7 +381,7 @@ class StartupTests(unittest.TestCase):
     def test_no_database(self):
         subprocess.run(
             [sys.executable, "-B", "-c", """
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from fastapi.testclient import TestClient
 
 with patch("dotenv.load_dotenv", return_value=False), patch(
