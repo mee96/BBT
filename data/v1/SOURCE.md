@@ -5,9 +5,13 @@ and [issue #8](https://github.com/mee96/BBT/issues/8). They come from the frozen
 Aiven catalog exported on 2026-12-14 at 07:04 UTC. The eight local source tables
 matched the isolated snapshot restore across all 255 records and 1,155 values.
 
-The local snapshot is `database/archive/catalog-snapshot-2026-12-13.sql`.
-Its SHA-256 is `82c379eff5c364f82dc2f1d0032ef17a377df4d730bbdb7dc9df1059a3ea2f16`.
-The snapshot and `raw/` (eight tables and `export-meta.json`) remain outside Git.
+The local snapshot was `database/archive/catalog-snapshot-2026-12-13.sql`.
+Its SHA-256 was `82c379eff5c364f82dc2f1d0032ef17a377df4d730bbdb7dc9df1059a3ea2f16`.
+Aiven retired the database. The SQL snapshot and the raw export (eight tables
+and `export-meta.json`) were never committed and are no longer available.
+
+The six JSON files in `data/v1/` are now the only source of truth. Edit them
+by hand and run the tests below to check each change.
 
 ## Intentional differences
 
@@ -47,19 +51,18 @@ The public fields omit `stock`, `active` and `tipo_bubbletea`. Each drink has
 `imageUrl: null`. Only available sizes have prices. All 85 prices and 12
 surcharges retain their exact two-decimal strings.
 
-## Build and validate
+## Validate the catalog
 
-Run from the repository root with Python 3 and PowerShell 7.4 or later.
-The build requires the local raw export and replaces only the six public JSON
-files. It sorts resources by ID, allergen IDs numerically and prices by size ID.
+Run these commands from the repository root with the backend requirements
+installed and PowerShell 7.4 or later.
 
 ```sh
-python -I scripts/clean_catalog.py
 python -B -m unittest discover -s tests -v
 pwsh -NoProfile -File tests/test_catalog_schemas.ps1
+cd backend
+python -B -m unittest discover -s tests -v
 ```
 
-With only the public files, run the last two commands. The source comparison
-tests skip when `raw/` is absent. The six schemas in `schemas/` describe the
-published file shapes. The Python tests also check relationships across files,
-unique IDs, ordering and the approved cleanup decisions.
+The six schemas in `schemas/` describe the published file shapes. The tests
+also check relationships across files, unique IDs, ordering, the approved
+cleanup decisions and the API responses.

@@ -1,18 +1,18 @@
 from copy import deepcopy
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
 import catalog
 from main import app
-from database.connection import get_db
 from schemas.v1 import BubbleTea
 from pydantic import ValidationError
 
@@ -187,14 +187,6 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(price["pattern"], "^[0-9]+[.][0-9]{2}$")
         self.assertEqual(schemas["BubbleTea"]["properties"]["prices"]["minItems"], 1)
 
-    def test_legacy_missing_category_preserves_envelope(self):
-        session = Mock()
-        session.query.return_value.filter.return_value.first.return_value = None
-        with patch.dict(app.dependency_overrides, {get_db: lambda: session}):
-            response = self.client.get("/categorias/99999")
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"ok": True, "result": None})
-
     def test_topping_detail(self):
         for item in app.state.catalog["toppings"]:
             response = self.client.get(f"/v1/toppings/{item['id']}")
@@ -317,16 +309,15 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual(price["type"], "string")
             self.assertEqual(price["pattern"], "^[0-9]+[.][0-9]{2}$")
 
-    def test_legacy_registration(self):
-        paths = self.client.get("/openapi.json").json()["paths"]
-        for path in ("/", "/bubbleteas/", "/bubbleteas/random", "/bubbleteas/{bubbletea_id}",
-                     "/categorias/", "/categorias/{categoria_id}", "/toppings",
-                     "/toppings/{topping_id}", "/alergenos"):
-            self.assertIn("get", paths[path])
-        for path in ("/categorias/invalid", "/toppings/invalid", "/bubbleteas/invalid"):
-            response = self.client.get(path)
-            self.assertEqual(response.status_code, 422)
-            self.assertIn("detail", response.json())
+    def test_removed_routes_and_read_only_catalog(self):
+        for path in ("/bubbleteas/", "/categorias/", "/toppings", "/alergenos",
+                     "/usuarios/", "/pedidos/"):
+            with self.subTest(path=path):
+                self.assertEqual(self.client.get(path, follow_redirects=False).status_code, 404)
+        for method in ("POST", "PUT", "DELETE"):
+            with self.subTest(method=method):
+                response = self.client.request(method, "/v1/bubble-teas")
+                self.assertEqual(response.status_code, 405)
 
 
 class StartupTests(unittest.TestCase):
@@ -379,28 +370,31 @@ class StartupTests(unittest.TestCase):
                         self.fail("Startup should have failed")
 
     def test_no_database(self):
+        env = {}
+        if sys.platform == "win32":
+            env["USERNAME"] = "test"
+            if "SystemRoot" in os.environ:
+                env["SystemRoot"] = os.environ["SystemRoot"]
         subprocess.run(
             [sys.executable, "-B", "-c", """
-from unittest.mock import Mock, patch
+from unittest.mock import patch
 from fastapi.testclient import TestClient
 
-with patch("dotenv.load_dotenv", return_value=False), patch(
-    "pymysql.connections.Connection.connect", side_effect=AssertionError
-) as connect:
-    from main import app
-    import catalog
-    with patch("main.load_catalog", wraps=catalog.load_catalog) as load:
-        with TestClient(app) as client:
-            assert set(app.state.catalog) == set(catalog.RESOURCES)
-            assert client.get("/v1/categories").status_code == 200
-            assert client.get("/v1/categories/1").status_code == 200
-            for path in ("bubble-teas", "bubble-teas/1", "bubble-teas/random",
-                         "allergens", "sizes", "milks", "toppings", "toppings/1"):
-                assert client.get("/v1/" + path).status_code == 200
-        load.assert_called_once_with()
-    connect.assert_not_called()
+import catalog
+from main import app
+
+with patch("main.load_catalog", wraps=catalog.load_catalog) as load:
+    with TestClient(app) as client:
+        assert set(app.state.catalog) == set(catalog.RESOURCES)
+        for path in ("bubble-teas", "categories", "toppings", "allergens", "sizes", "milks"):
+            response = client.get("/v1/" + path)
+            assert response.status_code == 200, path
+            assert isinstance(response.json(), list), path
+        for path in ("bubble-teas/1", "bubble-teas/random", "categories/1", "toppings/1"):
+            assert client.get("/v1/" + path).status_code == 200, path
+    load.assert_called_once_with()
 """],
             cwd=Path(__file__).resolve().parents[1],
-            env={},
+            env=env,
             check=True,
         )
