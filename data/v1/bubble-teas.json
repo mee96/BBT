@@ -151,10 +151,12 @@
     "description": "Té verde con Yakult",
     "categoryId": 4,
     "isHotAvailable": false,
-    "isVegan": true,
+    "isVegan": false,
     "hasCaffeine": true,
     "imageUrl": null,
-    "allergenIds": [],
+    "allergenIds": [
+      1
+    ],
     "prices": [
       {
         "sizeId": 1,
@@ -168,10 +170,12 @@
     "description": "Mango con Yakult",
     "categoryId": 4,
     "isHotAvailable": false,
-    "isVegan": true,
+    "isVegan": false,
     "hasCaffeine": false,
     "imageUrl": null,
-    "allergenIds": [],
+    "allergenIds": [
+      1
+    ],
     "prices": [
       {
         "sizeId": 1,
@@ -185,10 +189,12 @@
     "description": "Limón natural con Yakult",
     "categoryId": 4,
     "isHotAvailable": false,
-    "isVegan": true,
+    "isVegan": false,
     "hasCaffeine": false,
     "imageUrl": null,
-    "allergenIds": [],
+    "allergenIds": [
+      1
+    ],
     "prices": [
       {
         "sizeId": 1,
@@ -316,7 +322,8 @@
     "hasCaffeine": true,
     "imageUrl": null,
     "allergenIds": [
-      1
+      1,
+      4
     ],
     "prices": [
       {
@@ -430,7 +437,9 @@
     "isVegan": false,
     "hasCaffeine": true,
     "imageUrl": null,
-    "allergenIds": [],
+    "allergenIds": [
+      1
+    ],
     "prices": [
       {
         "sizeId": 1,
@@ -472,7 +481,7 @@
     "categoryId": 6,
     "isHotAvailable": false,
     "isVegan": false,
-    "hasCaffeine": false,
+    "hasCaffeine": true,
     "imageUrl": null,
     "allergenIds": [
       1
@@ -613,6 +622,7 @@
     "hasCaffeine": true,
     "imageUrl": null,
     "allergenIds": [
+      1,
       4
     ],
     "prices": [
@@ -659,7 +669,8 @@
     "hasCaffeine": true,
     "imageUrl": null,
     "allergenIds": [
-      1
+      1,
+      6
     ],
     "prices": [
       {
@@ -704,7 +715,9 @@
     "isVegan": false,
     "hasCaffeine": true,
     "imageUrl": null,
-    "allergenIds": [],
+    "allergenIds": [
+      1
+    ],
     "prices": [
       {
         "sizeId": 1,
@@ -723,9 +736,11 @@
     "categoryId": 9,
     "isHotAvailable": false,
     "isVegan": false,
-    "hasCaffeine": false,
+    "hasCaffeine": true,
     "imageUrl": null,
-    "allergenIds": [],
+    "allergenIds": [
+      1
+    ],
     "prices": [
       {
         "sizeId": 1,
