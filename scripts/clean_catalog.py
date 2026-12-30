@@ -12,7 +12,10 @@ TABLES = (
     "bubbletea_alergeno", "bubbletea_tamano",
 )
 EXCLUDED = {19, 20, 54, 55}
-NON_VEGAN = {28, 36, 43, 44}
+PEANUT_ID = 6
+ADDED_ALLERGENS = {10: 1, 11: 1, 12: 1, 21: 4, 26: 1, 34: 1, 36: PEANUT_ID, 38: 1, 39: 1}
+CAFFEINATED = {28, 39}
+NON_VEGAN = {10, 11, 12, 28, 36, 43, 44}
 
 
 def load_raw():
@@ -54,6 +57,7 @@ def build_catalog(raw):
         {"id": row["alergeno_id"], "name": row["nombre"]}
         for row in raw["alergenos"] if row["alergeno_id"] != 5
     ]
+    allergens.append({"id": PEANUT_ID, "name": "Cacahuetes"})
     sizes = [
         {"id": row["tamano_id"], "code": row["codigo"], "name": row["nombre"]}
         for row in raw["tamano"]
@@ -72,9 +76,9 @@ def build_catalog(raw):
             "categoryId": 6 if category == 8 else category,
             "isHotAvailable": flag(row["disponible_caliente"]),
             "isVegan": False if key in NON_VEGAN else flag(row["es_vegano"]),
-            "hasCaffeine": flag(row["tiene_cafeina"]),
+            "hasCaffeine": True if key in CAFFEINATED else flag(row["tiene_cafeina"]),
             "imageUrl": None,
-            "allergenIds": [],
+            "allergenIds": [ADDED_ALLERGENS[key]] if key in ADDED_ALLERGENS else [],
             "prices": [],
         })
 

@@ -86,7 +86,7 @@ Each row lists the required fields of an object. For every resource, `id` identi
 | Resource | Fields and JSON types | Rules |
 |---|---|---|
 | `categories` | `id` integer, `name` string, `nameZh` string or null | `nameZh` preserves the Chinese name when available. |
-| `allergens` | `id` integer, `name` string | Includes Lácteo, Gluten, Soja, and Frutos secos. Cafeína is excluded from this resource. |
+| `allergens` | `id` integer, `name` string | Includes Lácteo, Gluten, Soja, Frutos secos, and Cacahuetes. Cafeína is excluded from this resource. |
 | `sizes` | `id` integer, `code` string, `name` string | The initial codes are `M` (ID 1) and `L` (ID 2). |
 | `milks` | `id` integer, `name` string, `extraPrice` string | Exact surcharge for the milk type. |
 | `toppings` | `id` integer, `name` string, `extraPrice` string | Exact surcharge for the topping. |

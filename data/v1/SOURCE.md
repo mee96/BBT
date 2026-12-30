@@ -15,11 +15,11 @@ The snapshot and `raw/` (eight tables and `export-meta.json`) remain outside Git
 |---|---:|---:|---|
 | bubbletea | 55 | 50 | bubble-teas.json |
 | categoria | 11 | 10 | categories.json |
-| alergenos | 5 | 4 | allergens.json |
+| alergenos | 5 | 5 | allergens.json |
 | tamano | 2 | 2 | sizes.json |
 | tipo_leche | 4 | 4 | milks.json |
 | topping | 8 | 8 | toppings.json |
-| bubbletea_alergeno | 80 | 32 | Nested allergenIds |
+| bubbletea_alergeno | 80 | 41 | Nested allergenIds |
 | bubbletea_tamano | 90 | 85 | Nested prices |
 
 - **C1** restores drink 1 as “Té con Leche Clásico” with the description
@@ -29,12 +29,18 @@ The snapshot and `raw/` (eight tables and `export-meta.json`) remain outside Git
 - **C4** sets `isVegan` to `false` on drinks 28, 36, 43 and 44 while keeping
   their Lácteo associations.
 - **C5** removes Cafeína (ID 5) and its 42 remaining links. The original
-  `hasCaffeine` flag is preserved for every published drink, including 28 and 39.
+  `hasCaffeine` flag is preserved except for the two corrections in C9.
 - **C6** retains Lácteo, Gluten, Soja and Frutos secos with their original IDs.
   Gluten and Soja have no recorded links. An empty list gives no assurance
   that a drink is free of allergens.
 - **C7** corrects “Frui Tea” to “Fruit Tea” (ID 10) and moves drinks 21–30
   from “Especial Here” (ID 8) into “Especiales” (ID 6). Category 8 is omitted.
+- **C8** adds Lácteo (ID 1) to drinks 10, 11 and 12 (Yakult contains skimmed
+  milk) and sets their `isVegan` flags to `false`. It also adds Lácteo to drinks
+  26, 34, 38 and 39 (“con leche”) and Frutos secos (ID 4) to drink 21 (pecans).
+- **C9** sets `hasCaffeine` to `true` for drinks 28 (green tea) and 39 (cocoa).
+- **C10** adds Cacahuetes (ID 6), absent from the source database, and links
+  it to drink 36, whose description lists cacahuete. ID 5 remains unused.
 
 IDs retain their gaps. Names and descriptions keep their source languages.
 The public fields omit `stock`, `active` and `tipo_bubbletea`. Each drink has

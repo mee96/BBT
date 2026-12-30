@@ -7,7 +7,7 @@ from scripts import clean_catalog as clean
 
 
 COUNTS = {
-    "bubble-teas": 50, "categories": 10, "allergens": 4,
+    "bubble-teas": 50, "categories": 10, "allergens": 5,
     "sizes": 2, "milks": 4, "toppings": 8,
 }
 
@@ -49,18 +49,29 @@ class PublicCatalogTests(unittest.TestCase):
 
     def test_allergens_and_flags(self):
         names = {a["id"]: a["name"] for a in self.catalog["allergens"]}
-        self.assertEqual(names, {1: "Lácteo", 2: "Gluten", 3: "Soja", 4: "Frutos secos"})
-        for key in (28, 36, 43, 44):
+        self.assertEqual(names, {1: "Lácteo", 2: "Gluten", 3: "Soja", 4: "Frutos secos", 6: "Cacahuetes"})
+        for key in (10, 11, 12, 26, 28, 34, 36, 38, 39, 43, 44):
             self.assertIn(1, self.drinks[key]["allergenIds"])
+        self.assertIn(4, self.drinks[21]["allergenIds"])
         for key in (28, 39):
-            self.assertIs(self.drinks[key]["hasCaffeine"], False)
+            self.assertIs(self.drinks[key]["hasCaffeine"], True)
         for drink in self.drinks.values():
             ids = drink["allergenIds"]
             self.assertEqual(ids, sorted(set(ids)))
             self.assertTrue(set(ids) <= names.keys())
             if 1 in ids:
                 self.assertIs(drink["isVegan"], False)
-        self.assertEqual(sum(len(d["allergenIds"]) for d in self.drinks.values()), 32)
+        self.assertEqual(sum(len(d["allergenIds"]) for d in self.drinks.values()), 41)
+
+    def test_ingredient_mentions_match_allergens_and_flags(self):
+        for key, drink in self.drinks.items():
+            text = f"{drink['name']} {drink['description']}".casefold()
+            if any(word in text for word in ("leche", "yakult", "nata", "queso")):
+                with self.subTest(drink_id=key):
+                    self.assertIn(1, drink["allergenIds"])
+                    self.assertIs(drink["isVegan"], False)
+            if "cacahuete" in text:
+                self.assertIn(6, drink["allergenIds"], key)
 
     def test_available_sizes_and_amounts(self):
         sizes = {s["id"] for s in self.catalog["sizes"]}
@@ -98,16 +109,18 @@ class RawComparisonTests(unittest.TestCase):
                 self.assertEqual(drink["description"], row["descripcion"])
             category = row["categoria_id"]
             self.assertEqual(drink["categoryId"], 6 if category == 8 else category)
-            self.assertIs(drink["hasCaffeine"], bool(row["tiene_cafeina"]))
+            caffeine = True if key in (28, 39) else bool(row["tiene_cafeina"])
+            self.assertIs(drink["hasCaffeine"], caffeine)
             self.assertIs(drink["isHotAvailable"], bool(row["disponible_caliente"]))
-            if key not in (28, 36, 43, 44):
-                self.assertIs(drink["isVegan"], bool(row["es_vegano"]))
+            non_vegan = key in (10, 11, 12, 28, 36, 43, 44)
+            self.assertIs(drink["isVegan"], False if non_vegan else bool(row["es_vegano"]))
 
     def test_exact_links_and_prices(self):
         self.assertCountEqual(
             [(key, a) for key, d in self.drinks.items() for a in d["allergenIds"]],
             [(r["bubbletea_id"], r["alergeno_id"]) for r in self.raw["bubbletea_alergeno"]
-             if r["bubbletea_id"] in self.drinks and r["alergeno_id"] != 5],
+             if r["bubbletea_id"] in self.drinks and r["alergeno_id"] != 5]
+            + [(10, 1), (11, 1), (12, 1), (21, 4), (26, 1), (34, 1), (36, 6), (38, 1), (39, 1)],
         )
         self.assertCountEqual(
             [(key, p["sizeId"], p["price"]) for key, d in self.drinks.items()
