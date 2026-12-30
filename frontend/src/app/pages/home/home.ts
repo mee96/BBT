@@ -1,56 +1,64 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { BubbleteaService, BubbleTea } from '../../services/bubbletea';
+import { forkJoin } from 'rxjs';
+import { API_URL, BubbleteaService, BubbleTea } from '../../services/bubbletea';
 
 @Component({
   selector: 'app-home',
-  standalone: true,
-  imports: [CommonModule],
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
 export class HomeComponent implements OnInit {
+  private readonly api = inject(BubbleteaService);
+  private readonly router = inject(Router);
+  readonly drinksUrl = API_URL + '/bubble-teas';
+  readonly state = signal<'loading' | 'ready' | 'error'>('loading');
+  counts?: { drinks: number; categories: number; toppings: number };
+  categoryNames = new Map<number, string>();
+  sizeCodes = new Map<number, string>();
+  bebidaRandom?: BubbleTea;
+  tabActiu = 'js';
 
-  bebidaRandom: BubbleTea | null = null;
-  loading: boolean = false;
-  error: string | null = null;
-  tabActiu: string = 'js';
+  ngOnInit() { this.load(); }
 
-  constructor(
-    private bubbleteaService: BubbleteaService,
-    private cdr: ChangeDetectorRef,
-    private router: Router
-  ) {}
-
-  ngOnInit(): void {
-    this.carregarRandom();
-  }
-
-  explorarBegudes(): void {
+  explorarBegudes() {
     this.router.navigate(['/bebidas']);
   }
 
-  copiarUrl(): void {
-    navigator.clipboard.writeText('https://bbt-760x.onrender.com');
+  copiarUrl() {
+    navigator.clipboard.writeText(this.drinksUrl);
   }
 
-  carregarRandom(): void {
-    this.loading = true;
-    this.error = null;
-    this.cdr.detectChanges();
-    this.bubbleteaService.getBebidaRandom().subscribe({
-      next: (bebida: BubbleTea) => {
-        this.bebidaRandom = bebida;
-        this.loading = false;
-        this.cdr.detectChanges();
+  load() {
+    this.state.set('loading');
+    const random = this.api.getRandomDrink();
+    const error = () => this.state.set('error');
+    const show = (drink: BubbleTea) => {
+      this.bebidaRandom = drink;
+      this.state.set('ready');
+    };
+
+    if (this.counts) {
+      random.subscribe({ next: show, error });
+      return;
+    }
+
+    forkJoin({
+      random,
+      drinks: this.api.getDrinks(),
+      categories: this.api.getCategories(),
+      toppings: this.api.getToppings(),
+      sizes: this.api.getSizes()
+    }).subscribe({
+      next: ({ random, drinks, categories, toppings, sizes }) => {
+        this.counts = {
+          drinks: drinks.length, categories: categories.length, toppings: toppings.length
+        };
+        this.categoryNames = new Map(categories.map(c => [c.id, c.name]));
+        this.sizeCodes = new Map(sizes.map(s => [s.id, s.code]));
+        show(random);
       },
-      error: (err: Error) => {
-        this.error = 'No s\'ha pogut connectar amb la API';
-        this.loading = false;
-        this.cdr.detectChanges();
-        console.error(err);
-      }
+      error
     });
   }
 }
