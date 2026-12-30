@@ -144,6 +144,14 @@ ng serve</code></pre>
 
 ---
 
+## Running the tests
+
+Run the backend suite from `backend/`.
+
+```sh
+python -B -m unittest discover -s tests -v
+```
+
 ## <img src="https://api.iconify.design/ph/sliders-horizontal-fill.svg?color=%23FF6FA8&height=24" height="22"> &nbsp;Environment Variables
 
 Create a `.env` file in the `backend/` directory:
