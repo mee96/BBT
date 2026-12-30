@@ -9,74 +9,74 @@
     </div>
     <div class="page-header">
       <h1 class="page-title">TOTES LES BEGUDES 🧋</h1>
-      <p class="page-sub">{{ bebidas.length }} begudes trobades</p>
+      @if (state() === 'ready') {
+        <p class="page-sub">{{ bebidas().length }} begudes trobades</p>
+      }
     </div>
   </div>
 
   <div class="filtres">
-    <button class="filtre-btn" [class.actiu]="filtreActiu === 'totes'" (click)="aplicarFiltre('totes')">
+    <button class="filtre-btn" [class.actiu]="filter() === null" (click)="filter.set(null)">
       Totes
     </button>
-    @for (cat of categories; track cat) {
-      <button class="filtre-btn" [class.actiu]="filtreActiu === cat" (click)="aplicarFiltre(cat)">
-        {{ cat }}
+    @for (cat of categories; track cat.id) {
+      <button class="filtre-btn" [class.actiu]="filter() === cat.id" (click)="filter.set(cat.id)">
+        {{ cat.name }}
       </button>
     }
   </div>
 
-  @if (loading) {
-    <p class="loading">Carregant... 🧋</p>
+  @if (state() === 'loading') {
+    <p class="loading">Carregant… El servidor pot trigar fins a un minut a activar-se. 🧋</p>
   }
 
-  @if (error) {
-    <p class="error">{{ error }}</p>
+  @if (state() === 'error') {
+    <p class="error">No s'ha pogut connectar amb la API</p>
+    <button class="filtre-btn" (click)="load()">Torna-ho a provar</button>
   }
 
-  @if (!loading && !error) {
+  @if (state() === 'ready') {
     <div class="cards-grid">
-      @for (bebida of bebidas; track bebida.bubbletea_id) {
-        <div class="pbox card" [class.inactiva]="!bebida.activo">
+      @for (bebida of bebidas(); track bebida.id) {
+        <div class="pbox card">
           <div class="titlebar">
             <span class="tb-dot" style="background:#c8a0e8"></span>
             <span class="tb-dot" style="background:#c8a0e8"></span>
-            <span class="tb-title">{{ bebida.tipo_bubbletea }}</span>
+            <span class="tb-title">{{ categoryNames.get(bebida.categoryId) }}</span>
           </div>
           <div class="card-body">
             <div class="card-top">
               <div class="card-info">
-                <h2 class="card-name">{{ bebida.nombre }}</h2>
-                <p class="card-desc">{{ bebida.descripcion }}</p>
+                <h2 class="card-name">{{ bebida.name }}</h2>
+                <p class="card-desc">{{ bebida.description }}</p>
               </div>
-              <img class="card-img" [src]="getImatge(bebida.tipo_bubbletea)" [alt]="bebida.nombre" />
+              <img class="card-img" [src]="getImatge(bebida.categoryId)" [alt]="bebida.name" />
             </div>
 
             <div class="card-preus">
-              @if (bebida.precio_M) {
-                <span class="preu">M — {{ bebida.precio_M }}€</span>
-              }
-              @if (bebida.precio_L) {
-                <span class="preu">L — {{ bebida.precio_L }}€</span>
+              @for (item of bebida.prices; track item.sizeId) {
+                <span class="preu">{{ sizeCodes.get(item.sizeId) }} — {{ item.price }}€</span>
               }
             </div>
 
             <div class="badges">
-              @if (bebida.es_vegano) {
+              @if (bebida.isVegan) {
                 <span class="badge badge-vegan">🌱 vegà</span>
               }
-              @if (bebida.tiene_cafeina) {
+              @if (bebida.hasCaffeine) {
                 <span class="badge badge-cafe">☕ cafeïna</span>
               }
-              @if (bebida.disponible_caliente) {
+              @if (bebida.isHotAvailable) {
                 <span class="badge badge-hot">🔥 calent</span>
               }
               
             </div>
 
-            @if (bebida.alergenos.length > 0) {
+            @if (bebida.allergenIds.length > 0) {
               <div class="alergenos">
                 <span class="alerg-label">al·lèrgens:</span>
-                @for (alerg of bebida.alergenos; track alerg) {
-                  <span class="alerg-tag">{{ alerg }}</span>
+                @for (alerg of bebida.allergenIds; track alerg) {
+                  <span class="alerg-tag">{{ allergenNames.get(alerg) }}</span>
                 }
               </div>
             }

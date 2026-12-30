@@ -1,85 +1,51 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { BubbleteaService, BubbleTea } from '../../services/bubbletea';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { forkJoin } from 'rxjs';
+import { BubbleteaService, BubbleTea, Category } from '../../services/bubbletea';
 
 @Component({
   selector: 'app-bebidas',
-  standalone: true,
-  imports: [CommonModule],
   templateUrl: './bebidas.html',
   styleUrl: './bebidas.scss'
 })
 export class BebidasComponent implements OnInit {
+  private readonly api = inject(BubbleteaService);
+  private readonly red = new Set(['Frutal', 'Probiótico', 'Especiales', 'Té', 'Fruit Tea']);
+  private readonly drinks = signal<BubbleTea[]>([]);
+  readonly filter = signal<number | null>(null);
+  readonly bebidas = computed(() => {
+    const id = this.filter();
+    return id === null ? this.drinks() : this.drinks().filter(d => d.categoryId === id);
+  });
+  readonly state = signal<'loading' | 'ready' | 'error'>('loading');
+  categories: Category[] = [];
+  categoryNames = new Map<number, string>();
+  allergenNames = new Map<number, string>();
+  sizeCodes = new Map<number, string>();
 
-  bebidas: BubbleTea[] = [];
-  totes: BubbleTea[] = [];
-  loading: boolean = false;
-  error: string | null = null;
-  filtreActiu: string = 'totes';
+  ngOnInit() { this.load(); }
 
-  readonly categories: string[] = [
-    'Té con Leche',
-    'Leche Fresca',
-    'Frutal',
-    'Probiótico',
-    'Frappé',
-    'Especiales',
-    'Té'
-  ];
-
-  constructor(
-    private bubbleteaService: BubbleteaService,
-    private cdr: ChangeDetectorRef
-  ) {}
-
-  ngOnInit(): void {
-    this.carregarBebidas();
-  }
-
-  carregarBebidas(): void {
-    this.loading = true;
-    this.error = null;
-    this.cdr.detectChanges();
-    this.bubbleteaService.getBebidas().subscribe({
-      next: (bebidas: BubbleTea[]) => {
-        this.totes = bebidas;
-        this.bebidas = bebidas;
-        this.loading = false;
-        this.cdr.detectChanges();
+  load() {
+    this.state.set('loading');
+    forkJoin({
+      drinks: this.api.getDrinks(),
+      categories: this.api.getCategories(),
+      allergens: this.api.getAllergens(),
+      sizes: this.api.getSizes()
+    }).subscribe({
+      next: ({ drinks, categories, allergens, sizes }) => {
+        this.categories = categories;
+        this.categoryNames = new Map(categories.map(c => [c.id, c.name]));
+        this.allergenNames = new Map(allergens.map(a => [a.id, a.name]));
+        this.sizeCodes = new Map(sizes.map(s => [s.id, s.code]));
+        this.drinks.set(drinks);
+        this.state.set('ready');
       },
-      error: (err: Error) => {
-        this.error = 'No s\'ha pogut connectar amb la API';
-        this.loading = false;
-        this.cdr.detectChanges();
-        console.error(err);
-      }
+      error: () => this.state.set('error')
     });
   }
 
-  aplicarFiltre(filtre: string): void {
-    this.filtreActiu = filtre;
-    if (filtre === 'totes') {
-      this.bebidas = this.totes;
-    } else {
-      this.bebidas = this.totes.filter(
-        (b: BubbleTea) => b.tipo_bubbletea === filtre
-      );
-    }
-    this.cdr.detectChanges();
+  getImatge(categoryId: number) {
+    return this.red.has(this.categoryNames.get(categoryId) ?? '')
+      ? 'assets/bbt-red.png' : 'assets/bbt-lila.png';
   }
-
-  getImatge(tipusBebida: string): string {
-  const mapa: Record<string, string> = {
-    'Té con Leche': 'assets/bbt-lila.png',
-    'Leche Fresca': 'assets/bbt-lila.png',
-    'Frappé':       'assets/bbt-lila.png',
-    'Frutal':       'assets/bbt-red.png',
-    'Probiótico':   'assets/bbt-red.png',
-    'Especial':     'assets/bbt-red.png',
-    'Té':           'assets/bbt-red.png',
-  };
-  return mapa[tipusBebida] ?? 'assets/bbt-lila.png';
-}
-
-  
 }
